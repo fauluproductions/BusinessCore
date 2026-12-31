@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #102a43;
+  --brand-secondary: #2563eb;
+  --brand-accent: #f5a623;
+  --brand-white: #ffffff;
+  --brand-surface: #f4f6f8;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--brand-primary);
+    background-color: var(--brand-white);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  a {
+    outline-color: var(--brand-secondary);
+  }
+}
+
+.font-brand-display {
+  font-family: var(--font-display);
+}
+
+.font-brand-body {
+  font-family: var(--font-body);
+}
+
+.bg-brand-primary {
+  background-color: var(--brand-primary);
+}
+
+.text-brand-primary {
+  color: var(--brand-primary);
+}
+
+.border-brand-primary {
+  border-color: var(--brand-primary);
+}
+
+.bg-brand-secondary {
+  background-color: var(--brand-secondary);
+}
+
+.text-brand-secondary {
+  color: var(--brand-secondary);
+}
+
+.bg-brand-accent {
+  background-color: var(--brand-accent);
+}
+
+.text-brand-accent {
+  color: var(--brand-accent);
+}
+
+.bg-brand-surface {
+  background-color: var(--brand-surface);
+}

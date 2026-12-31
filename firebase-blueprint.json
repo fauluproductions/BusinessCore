@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Central organisation branding, contact, social, and default SEO configuration.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "shortName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "industry": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "faviconUrl": { "type": "string", "maxLength": 500 },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "secondaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "headingFont": { "type": "string", "maxLength": 80 },
+        "bodyFont": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "calendlyUrl": { "type": "string", "maxLength": 300 },
+        "address": { "type": "string", "maxLength": 260 },
+        "locationsSummary": { "type": "string", "maxLength": 300 },
+        "registrationNumber": { "type": "string", "maxLength": 100 },
+        "socialLinkedin": { "type": "string", "maxLength": 300 },
+        "socialTwitter": { "type": "string", "maxLength": 300 },
+        "socialFacebook": { "type": "string", "maxLength": 300 },
+        "footerNote": { "type": "string", "maxLength": 400 },
+        "demoNotice": { "type": "string", "maxLength": 300 },
+        "defaultSeoTitle": { "type": "string", "maxLength": 120 },
+        "defaultSeoDescription": { "type": "string", "maxLength": 260 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "shortName", "primaryColor", "secondaryColor", "accentColor", "email", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Corporate service offering with deliverables and pricing guidance.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 320 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "pricingRange": { "type": "string", "maxLength": 100 },
+        "benefits": { "type": "array" },
+        "processSteps": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "summary", "description", "published", "updatedAt"]
+    },
+    "Industry": {
+      "title": "Industry",
+      "description": "Target industry vertical served by the organisation.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 320 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "challenges": { "type": "array" },
+        "solutions": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "summary", "description", "published", "updatedAt"]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "Fictional demonstration project record.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "clientName": { "type": "string", "maxLength": 140 },
+        "industrySlug": { "type": "string", "maxLength": 100 },
+        "summary": { "type": "string", "maxLength": 360 },
+        "challenge": { "type": "string", "maxLength": 2000 },
+        "solution": { "type": "string", "maxLength": 2000 },
+        "results": { "type": "string", "maxLength": 2000 },
+        "outcomeMetric": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "year": { "type": "string", "maxLength": 10 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "summary", "published", "updatedAt"]
+    },
+    "CaseStudy": {
+      "title": "CaseStudy",
+      "description": "In-depth fictional demonstration case study.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "clientName": { "type": "string", "maxLength": 140 },
+        "industrySlug": { "type": "string", "maxLength": 100 },
+        "summary": { "type": "string", "maxLength": 360 },
+        "challenge": { "type": "string", "maxLength": 2500 },
+        "solution": { "type": "string", "maxLength": 2500 },
+        "verifiedResults": { "type": "string", "maxLength": 2500 },
+        "outcomeMetric": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "maxLength": 600 },
+        "quoteAuthor": { "type": "string", "maxLength": 140 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "summary", "published", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Editorial insight article.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "excerpt": { "type": "string", "maxLength": 360 },
+        "content": { "type": "string", "maxLength": 12000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "maxLength": 120 },
+        "readTime": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "excerpt", "content", "published", "updatedAt"]
+    },
+    "ResourceItem": {
+      "title": "ResourceItem",
+      "description": "Downloadable guide or corporate profile document.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "maxLength": 80 },
+        "fileFormat": { "type": "string", "maxLength": 20 },
+        "fileSize": { "type": "string", "maxLength": 30 },
+        "downloadUrl": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "published", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question and answer.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "sortOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "published", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Leadership team profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "published", "updatedAt"]
+    },
+    "Partner": {
+      "title": "Partner",
+      "description": "Fictional demonstration client or strategic partner.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "type": { "type": "string", "enum": ["client", "partner"] },
+        "industry": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "website": { "type": "string", "maxLength": 300 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "published", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Labelled fictional demonstration testimonial.",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorRole": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "quote": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "outcomeMetric": { "type": "string", "maxLength": 120 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorName", "companyName", "quote", "published", "updatedAt"]
+    },
+    "JobListing": {
+      "title": "JobListing",
+      "description": "Open career position.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "department": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 120 },
+        "employmentType": { "type": "string", "maxLength": 60 },
+        "salaryRange": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "responsibilities": { "type": "array" },
+        "requirements": { "type": "array" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "department", "location", "published", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Media library metadata entry referencing an image asset URL.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "category": { "type": "string", "maxLength": 60 },
+        "altText": { "type": "string", "maxLength": 240 },
+        "aspectRatio": { "type": "string", "maxLength": 20 },
+        "sizeLabel": { "type": "string", "maxLength": 40 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url", "uploadedBy", "createdAt"]
+    },
+    "SeoPage": {
+      "title": "SeoPage",
+      "description": "Per-route SEO metadata override.",
+      "type": "object",
+      "properties": {
+        "routePath": { "type": "string", "maxLength": 200 },
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 260 },
+        "ogImage": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["routePath", "title", "description", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Private customer inquiry, quotation request, or consultation booking.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["contact", "quote", "consultation", "service"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "company": { "type": "string", "maxLength": 140 },
+        "serviceSlug": { "type": "string", "maxLength": 100 },
+        "budget": { "type": "string", "maxLength": 80 },
+        "preferredDate": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "stage": { "type": "string", "enum": ["New Lead", "Contacted", "Qualified", "Quotation Sent", "Won", "Lost"] },
+        "estimatedValue": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "sourcePage": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "fullName", "email", "message", "stage", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Private candidate submission for a job listing.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "maxLength": 128 },
+        "jobTitle": { "type": "string", "maxLength": 140 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "coverLetter": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["New", "Reviewing", "Interview", "Offer", "Archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "jobTitle", "fullName", "email", "coverLetter", "status", "createdAt", "updatedAt"]
+    },
+    "Subscriber": {
+      "title": "Subscriber",
+      "description": "Newsletter subscription record (private).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "sourcePage": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["active", "unsubscribed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "status", "createdAt"]
+    },
+    "UserRole": {
+      "title": "UserRole",
+      "description": "CMS RBAC user record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "editor", "viewer"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only administrative activity log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 80 },
+        "entityType": { "type": "string", "maxLength": 80 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "entityType", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/SiteSettings" }, "description": "Global site settings document (site)." },
+    "/services/{serviceId}": { "schema": { "$ref": "#/entities/Service" }, "description": "Editable service pages." },
+    "/industries/{industryId}": { "schema": { "$ref": "#/entities/Industry" }, "description": "Editable industry pages." },
+    "/portfolio/{projectId}": { "schema": { "$ref": "#/entities/PortfolioProject" }, "description": "Portfolio project items." },
+    "/case_studies/{studyId}": { "schema": { "$ref": "#/entities/CaseStudy" }, "description": "Detailed case studies." },
+    "/blog_posts/{postId}": { "schema": { "$ref": "#/entities/BlogPost" }, "description": "Insights and blog posts." },
+    "/resources/{resourceId}": { "schema": { "$ref": "#/entities/ResourceItem" }, "description": "Downloadable guides and profiles." },
+    "/faqs/{faqId}": { "schema": { "$ref": "#/entities/FaqItem" }, "description": "Frequently asked questions." },
+    "/team/{memberId}": { "schema": { "$ref": "#/entities/TeamMember" }, "description": "Team member profiles." },
+    "/partners/{partnerId}": { "schema": { "$ref": "#/entities/Partner" }, "description": "Demo clients and strategic partners." },
+    "/testimonials/{testimonialId}": { "schema": { "$ref": "#/entities/Testimonial" }, "description": "Client testimonials." },
+    "/jobs/{jobId}": { "schema": { "$ref": "#/entities/JobListing" }, "description": "Open job listings." },
+    "/media/{mediaId}": { "schema": { "$ref": "#/entities/MediaAsset" }, "description": "Media library assets." },
+    "/seo_pages/{pageId}": { "schema": { "$ref": "#/entities/SeoPage" }, "description": "Per-page SEO metadata." },
+    "/leads/{leadId}": { "schema": { "$ref": "#/entities/Lead" }, "description": "Private enquiries, quotes, and consultations." },
+    "/job_applications/{appId}": { "schema": { "$ref": "#/entities/JobApplication" }, "description": "Private job applications." },
+    "/subscribers/{subId}": { "schema": { "$ref": "#/entities/Subscriber" }, "description": "Private newsletter subscribers." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserRole" }, "description": "RBAC user role assignments." },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit log entries." }
+  }
+}
